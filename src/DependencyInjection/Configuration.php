@@ -7,13 +7,18 @@ namespace Asm\EprelApiClientBundle\DependencyInjection;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
-class Configuration implements ConfigurationInterface
+/**
+ * @api
+ */
+final class Configuration implements ConfigurationInterface
 {
+    #[\Override]
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('asm_eprel_api_client');
         $rootNode = $treeBuilder->getRootNode();
 
+        /** @psalm-suppress UnusedMethodCall */
         $rootNode
             ->children()
                 ->scalarNode('api_key')
@@ -25,7 +30,9 @@ class Configuration implements ConfigurationInterface
                     ->info('The base URI of the EPREL API.')
                 ->end()
                 ->scalarNode('assets_uri')
-                    ->defaultValue('https://ec.europa.eu/assets/move-ener/eprel/EPREL%20Public/Nested-labels%20thumbnails/')
+                    ->defaultValue(
+                        'https://ec.europa.eu/assets/move-ener/eprel/EPREL%20Public/Nested-labels%20thumbnails/'
+                    )
                     ->info('The assets URI for energy labels.')
                 ->end()
                 ->scalarNode('version')

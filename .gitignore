@@ -4,3 +4,6 @@ AGENTS.md
 composer.lock
 vendor
 .phpcs-cache
+.phpstan.cache
+.phpstan.cache/cache
+.phpstan.cache/resultCache.php

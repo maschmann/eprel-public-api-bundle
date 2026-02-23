@@ -3,4 +3,6 @@ GEMINI.md
 AGENTS.md
 composer.lock
 vendor
-
+.phpcs-cache
+.phpstan.cache
+.phpunit.cache
